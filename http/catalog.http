@@ -1,0 +1,61 @@
+@baseUrl = http://localhost:5102
+
+### List all items (default paging)
+GET {{baseUrl}}/api/items
+
+### Search by query
+GET {{baseUrl}}/api/items?q=Dune
+
+### Filter by genre
+GET {{baseUrl}}/api/items?genre=Science Fiction
+
+### Filter by media type with paging
+GET {{baseUrl}}/api/items?mediaType=Movie&page=1&pageSize=5
+
+### Get item by id
+GET {{baseUrl}}/api/items/1
+
+### Create a book
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{
+  "title": "Neuromancer",
+  "creator": "William Gibson",
+  "mediaType": "Book",
+  "genre": "Cyberpunk",
+  "year": 1984,
+  "description": "A hacker is hired for one last job in a dystopian future."
+}
+
+### Update an item
+PUT {{baseUrl}}/api/items/1
+Content-Type: application/json
+
+{
+  "title": "The Great Gatsby (Updated)",
+  "creator": "F. Scott Fitzgerald",
+  "mediaType": "Book",
+  "genre": "Classic",
+  "year": 1925,
+  "description": "Updated description for portfolio demo."
+}
+
+### Delete an item
+DELETE {{baseUrl}}/api/items/8
+
+### Validation error example (invalid media type)
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{
+  "title": "Invalid Item",
+  "creator": "Someone",
+  "mediaType": "Podcast",
+  "genre": "Other",
+  "year": 2024,
+  "description": "Should fail validation."
+}
+
+### Not found example
+GET {{baseUrl}}/api/items/99999
